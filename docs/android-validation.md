@@ -22,13 +22,13 @@ The Python check uses real Android SEND and VIEW intents on cold and warm
 launches, inspects the displayed article through UI Automator, and sends an
 Android back key. Run it after the Flutter test and reinstall the normal debug
 APK as shown above; the integration APK has a test entry point. CI runs both
-checks on an API 35 emulator and gates release verification on them.
+checks on an API 36 emulator and gates release verification on them.
 
 ## Release APK smoke
 
 `tool/build_release_apks.sh [VERSION [BUILD_NUMBER]]` builds the obfuscated,
 split-ABI release APKs using the release signing configuration in
-`android/key.properties`. On an x86_64 API 35 emulator, install the produced
+`android/key.properties`. On an x86_64 API 36 emulator, install the produced
 APK and run the release smoke check:
 
 ```sh
