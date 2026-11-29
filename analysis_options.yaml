@@ -30,7 +30,7 @@ analyzer:
 
 plugins:
   riverpod_lint:
-    version: ^3.1.4
+    version: ^3.2.0
     diagnostics:
       avoid_ref_inside_state_dispose: true
       avoid_public_notifier_properties: true
