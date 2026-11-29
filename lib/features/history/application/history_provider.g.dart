@@ -33,7 +33,7 @@ final class HistoryProvider
   History create() => History();
 }
 
-String _$historyHash() => r'2a6a5f0b335cdf312cad0fde91669d660248e541';
+String _$historyHash() => r'81d4bae39f0bee0aacab34b14322f7714499ae44';
 
 abstract class _$History extends $AsyncNotifier<List<ReadingHistory>> {
   FutureOr<List<ReadingHistory>> build();
