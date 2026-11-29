@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:freedium_mobile/core/services/font_size_service.dart';
+import 'package:freedium_mobile/core/utils/preferences_recovery.dart'
+    as recovery;
 import 'package:freedium_mobile/core/utils/url.dart' show normalizeMirrorUrl;
 import 'package:freedium_mobile/features/settings/domain/settings_state.dart';
 import 'package:material_ui/material_ui.dart';
@@ -127,29 +129,12 @@ class SettingsService(this._prefs) {
   /// Keeps the unreadable snapshot before a confirmed reset replaces it.
   /// Repeated recoveries use numbered keys and never overwrite an earlier
   /// recovery copy.
-  Future<void> preserveSnapshotForRecovery() async {
-    final raw = _prefs.getString(_snapshotKey);
-    if (raw == null) return;
-
-    var index = 0;
-    while (true) {
-      final key = index == 0
-          ? recoverySnapshotKey
-          : '${recoverySnapshotKey}_$index';
-      final existing = _prefs.get(key);
-      if (existing == raw) return;
-      if (existing == null) {
-        try {
-          await _prefs.setString(key, raw);
-        } catch (_) {
-          await _prefs.reloadCache();
-          rethrow;
-        }
-        return;
-      }
-      index++;
-    }
-  }
+  Future<void> preserveSnapshotForRecovery() =>
+      recovery.preserveSnapshotForRecovery(
+        _prefs,
+        snapshotKey: _snapshotKey,
+        recoveryKey: recoverySnapshotKey,
+      );
 
   /// Commits the complete settings state in one platform write.
   Future<void> saveAllSettings(SettingsState settings) async {
