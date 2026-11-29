@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Improved
 
+- Builds with Flutter 3.50.1 and Dart 3.14.
 - Android builds use built-in Kotlin and platform window themes; unused native
   Material dependencies and broad keep rules are removed.
 - Reading progress saves per article without rewriting history metadata.
