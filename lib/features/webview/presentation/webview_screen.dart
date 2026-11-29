@@ -85,6 +85,7 @@ class _WebviewScreenState()
     );
 
     if (!mounted) return;
+    final hybridComposition = readerUsesHybridComposition();
     webviewNotifier.setThemeInjector(themeInjector);
     final controller = webviewNotifier.createController(
       baseUrl: initialMirrorUrl,
@@ -97,7 +98,10 @@ class _WebviewScreenState()
                 debugPrint('Reader scroll tracking unavailable: $error'),
           ),
     );
-    final webViewWidget = await createReaderWebView(controller);
+    final webViewWidget = createReaderWebView(
+      controller,
+      hybridComposition: await hybridComposition,
+    );
     if (!mounted) return;
     setState(() => _webViewWidget = webViewWidget);
   }

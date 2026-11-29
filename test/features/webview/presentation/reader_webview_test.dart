@@ -28,7 +28,10 @@ void main() {
         expect(call.method, 'getAndroidSdkVersion');
         return sdk;
       });
-      final widget = await createReaderWebView(controller);
+      final widget = createReaderWebView(
+        controller,
+        hybridComposition: await readerUsesHybridComposition(),
+      );
       final params =
           widget.platform.params as AndroidWebViewWidgetCreationParams;
       expect(params.displayWithHybridComposition, sdk >= 29);
@@ -37,9 +40,25 @@ void main() {
     });
   }
 
+  test(
+    'composition lookup is sent before the caller creates the WebView',
+    () async {
+      WebViewPlatform.instance = AndroidWebViewPlatform();
+      var asked = false;
+      messenger.setMockMethodCallHandler(readerPlatformChannel, (call) async {
+        asked = true;
+        return 36;
+      });
+      final lookup = readerUsesHybridComposition();
+      expect(asked, isTrue);
+      expect(await lookup, isTrue);
+    },
+  );
+
   test('missing Android capability channel still opens the reader', () async {
     WebViewPlatform.instance = AndroidWebViewPlatform();
-    final widget = await createReaderWebView(controller);
+    expect(await readerUsesHybridComposition(), isFalse);
+    final widget = createReaderWebView(controller, hybridComposition: false);
     expect(
       (widget.platform.params as AndroidWebViewWidgetCreationParams)
           .displayWithHybridComposition,
@@ -52,7 +71,8 @@ void main() {
     messenger.setMockMethodCallHandler(readerPlatformChannel, (call) async {
       throw PlatformException(code: 'unavailable');
     });
-    final widget = await createReaderWebView(controller);
+    expect(await readerUsesHybridComposition(), isFalse);
+    final widget = createReaderWebView(controller, hybridComposition: false);
     expect(
       (widget.platform.params as AndroidWebViewWidgetCreationParams)
           .displayWithHybridComposition,
@@ -66,7 +86,8 @@ void main() {
       messenger.setMockMethodCallHandler(readerPlatformChannel, (call) async {
         fail('Android channel invoked for another platform');
       });
-      final widget = await createReaderWebView(controller);
+      expect(await readerUsesHybridComposition(), isFalse);
+      final widget = createReaderWebView(controller, hybridComposition: true);
       expect(
         widget.platform.params,
         isNot(isA<AndroidWebViewWidgetCreationParams>()),
