@@ -12,7 +12,7 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.11.1
-  material_3_expressive: ^1.2.3
+  material_3_expressive: ^1.2.4
   material_color_utilities: ^0.13.0
   webview_flutter: ^4.14.1
   webview_flutter_android: ^4.14.1
