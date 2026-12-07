@@ -483,6 +483,20 @@ pre *,
   line-height: 1.6 !important;
 }
 
+article .prose p,
+article .prose li,
+article .prose summary {
+  color: var(--app-on-surface) !important;
+}
+article .prose :is(h1, h2, h3, h4, h5, h6, strong, dt, kbd) {
+  color: var(--app-on-surface) !important;
+}
+article .prose figcaption,
+.prose-image-caption,
+.image-zoom-caption {
+  color: var(--app-on-surface-variant) !important;
+}
+
 /* Main content area - article body with larger type scale */
 .main-content,
 article .prose {
