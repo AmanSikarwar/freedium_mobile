@@ -76,7 +76,12 @@ extension _WebviewController on Webview {
             // the 'dark' class is already present on <html> on first render.
             if (_colorScheme != null &&
                 _freediumUrlService.isFreediumUrl(url)) {
-              final preScript = _themeInjector.getPreThemeScript(_colorScheme!);
+              final preScript = _themeInjector.getPreThemeScript(
+                _colorScheme!,
+                showSitePopups:
+                    _readerRef.read(settingsProvider).value?.showSitePopups ??
+                    true,
+              );
               controller
                   .runJavaScript(preScript)
                   .catchError(

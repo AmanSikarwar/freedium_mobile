@@ -155,6 +155,21 @@ void main() {
         ),
       );
       expect(script, contains('console.error("Pre-theme script error:", e)'));
+      expect(script, isNot(contains(freediumSupportDrawerDismissedKey)));
+    });
+
+    test('pre-theme script dismisses the support drawer when popups are off', () {
+      final script = ThemeInjectorService().getPreThemeScript(
+        ColorScheme.fromSeed(seedColor: Colors.teal),
+        showSitePopups: false,
+      );
+
+      expect(
+        script,
+        contains(
+          'localStorage.setItem("$freediumSupportDrawerDismissedKey", "true")',
+        ),
+      );
     });
 
     test('keeps CSS selector escapes in the embedded stylesheet', () async {

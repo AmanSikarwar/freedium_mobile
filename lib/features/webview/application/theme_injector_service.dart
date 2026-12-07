@@ -34,6 +34,8 @@ Map<String, String> _freediumThemeTokenValues(ColorScheme colorScheme) {
   };
 }
 
+const freediumSupportDrawerDismissedKey = 'freedium_support_1_1m_dismissed';
+
 /// Escapes [value] for embedding in a JavaScript template literal.
 @visibleForTesting
 String escapeJsTemplateLiteral(String value) => value
@@ -146,12 +148,18 @@ class ThemeInjectorService({this.contentBottomInset = 0}) {
   /// rather than after [onPageFinished].
   ///
   /// No asset loading needed; the script is fully self-contained.
-  String getPreThemeScript(ColorScheme colorScheme) {
+  String getPreThemeScript(
+    ColorScheme colorScheme, {
+    bool showSitePopups = true,
+  }) {
     final isDark = colorScheme.brightness == Brightness.dark;
     final themeValue = isDark ? 'dark' : 'light';
     final freediumTokenAssignments = _freediumThemeTokenAssignments(
       colorScheme,
     );
+    final dismissSupportDrawer = showSitePopups
+        ? ''
+        : '\n      localStorage.setItem("$freediumSupportDrawerDismissedKey", "true");';
 
     return '''
 (function () {
@@ -159,7 +167,7 @@ class ThemeInjectorService({this.contentBottomInset = 0}) {
     try {
       localStorage.setItem("theme", "$themeValue");
       localStorage.setItem("mode-watcher-mode", "$themeValue");
-      localStorage.setItem("mode-watcher-theme", "$themeValue");
+      localStorage.setItem("mode-watcher-theme", "$themeValue");$dismissSupportDrawer
     } catch (e) {
       console.warn('Failed to persist pre-theme mode "$themeValue" to localStorage:', e);
     }
