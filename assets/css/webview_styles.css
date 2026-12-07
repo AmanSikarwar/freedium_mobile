@@ -622,6 +622,11 @@ button[class*="hover:bg-amber-500/10"]:hover span {
   color: var(--app-tertiary) !important;
 }
 
+.unlock button[type="submit"] {
+  background: var(--app-primary) !important;
+  color: var(--app-on-primary) !important;
+}
+
 /* Table of contents */
 .dark [class*="dark:text-gray-200"] {
   color: var(--app-on-surface-variant) !important;
