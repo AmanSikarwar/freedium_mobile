@@ -57,6 +57,10 @@ void main() {
 
       expect(script, contains('"--bg": "var(--app-surface)"'));
       expect(script, contains('"--accent": "var(--app-primary)"'));
+      expect(
+        script,
+        contains('"--color-primary-foreground": "var(--app-on-primary)"'),
+      );
       expect(script, isNot(contains('"--primary":')));
       expect(script, contains('.text-primary'));
       expect(script, contains('#toc-heading'));

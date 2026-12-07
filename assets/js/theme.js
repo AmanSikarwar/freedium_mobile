@@ -119,6 +119,8 @@
       "--ink-4": "var(--app-outline)",
       "--accent": "var(--app-primary)",
       "--accent-deep": "var(--app-primary-container)",
+      "--color-primary-foreground": "var(--app-on-primary)",
+      "--color-destructive": "var(--app-error)",
     };
 
     Object.keys(freediumTokens).forEach(function (key) {

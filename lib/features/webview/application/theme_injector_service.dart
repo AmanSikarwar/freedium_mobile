@@ -18,6 +18,8 @@ Map<String, String> _freediumThemeTokenValues(ColorScheme colorScheme) {
     '--ink-4': _colorToHex(colorScheme.outline),
     '--accent': _colorToHex(colorScheme.primary),
     '--accent-deep': _colorToHex(colorScheme.primaryContainer),
+    '--color-primary-foreground': _colorToHex(colorScheme.onPrimary),
+    '--color-destructive': _colorToHex(colorScheme.error),
   };
 }
 
