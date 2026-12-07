@@ -49,24 +49,15 @@ void main() {
       expect(script, contains('ReadingProgress.postMessage'));
     });
 
-    test('aliases component tokens to the app palette', () async {
+    test('maps Freedium tokens to the app palette', () async {
       final service = ThemeInjectorService();
       final script = await service.getThemeInjectionScript(
         ColorScheme.fromSeed(seedColor: Colors.teal),
       );
 
-      for (final token in [
-        '"--primary": "var(--app-primary)"',
-        '"--primary-foreground": "var(--app-on-primary)"',
-        '"--accent-foreground": "var(--app-on-primary)"',
-        '"--muted": "var(--app-surface-variant)"',
-        '"--card": "var(--app-surface)"',
-        '"--popover": "var(--app-surface-container)"',
-        '"--border": "var(--app-outline-variant)"',
-        '"--ring": "var(--app-primary)"',
-      ]) {
-        expect(script, contains(token));
-      }
+      expect(script, contains('"--bg": "var(--app-surface)"'));
+      expect(script, contains('"--accent": "var(--app-primary)"'));
+      expect(script, isNot(contains('"--primary":')));
       expect(script, contains('.text-primary'));
       expect(script, contains('#toc-heading'));
       expect(script, contains('article blockquote'));
@@ -146,8 +137,8 @@ void main() {
       expect(script, contains('root.style.colorScheme = "dark"'));
       expect(script, contains("root.style.setProperty('--bg'"));
       expect(script, contains("root.style.setProperty('--accent'"));
-      expect(script, contains("root.style.setProperty('--primary'"));
-      expect(script, contains("root.style.setProperty('--border'"));
+      expect(script, contains("root.style.setProperty('--line'"));
+      expect(script, isNot(contains("root.style.setProperty('--primary'")));
       expect(
         script,
         contains(
