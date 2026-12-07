@@ -8,6 +8,6 @@ class AppConstants() {
       'https://github.com/AmanSikarwar/freedium_mobile';
   static const String appVersion = .fromEnvironment(
     'APP_VERSION',
-    defaultValue: '0.13.0',
+    defaultValue: '1.0.0',
   );
 }

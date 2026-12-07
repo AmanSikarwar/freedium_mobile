@@ -4,9 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-07
+
 ### Improved
 
-- Builds with Flutter 3.50.1 and Dart 3.14.
+- Builds with Flutter 3.50 and Dart 3.14, with `material_ui` 1.12 and
+  `material_3_expressive` 1.2.4.
 - Android builds use built-in Kotlin and platform window themes; unused native
   Material dependencies and broad keep rules are removed.
 - Reading progress saves per article without rewriting history metadata.
@@ -68,6 +71,12 @@ All notable changes to this project will be documented in this file.
   current Freedium page.
 - Repaired the `theme.js` injection flow (restored reading-progress
   tracking during the Shiki recoloring work).
+- With site popups turned off, Freedium's "Support Freedium" sheet no longer
+  opens over the article or locks page scrolling.
+- Article paragraphs, headings, lists, and captions use the app's text colors
+  instead of the site's fixed grays.
+- The homepage Unlock button is readable in light mode; its text no longer
+  matches its background.
 
 ### Added
 
@@ -78,10 +87,9 @@ All notable changes to this project will be documented in this file.
   duplicate merging, and an imported/skipped report.
 - History retention controls: keep the last 30, 100, or 500 articles plus
   clearing entries older than 30 days, from the History options menu.
-- Full-page article theming: component token aliases (`--primary`,
-  `--accent`, `--muted`, `--card`, `--popover`, `--border`, `--ring`),
-  Table of Contents, footer, brand lockup, tables, blockquotes, embeds,
-  selection, and scrollbar coverage.
+- Full-page article theming: Freedium's page tokens (`--bg`, `--line`,
+  `--ink`, `--accent`), Table of Contents, footer, brand lockup, tables,
+  blockquotes, embeds, selection, and scrollbar coverage.
 - Full Shiki code-token recoloring: canonical github-light/github-dark
   palettes remapped to the app palette (JS remap with CSS fallbacks),
   verified against the live Freedium DOM in light and dark modes.
@@ -179,4 +187,5 @@ All notable changes to this project will be documented in this file.
 [0.10.0]: https://github.com/AmanSikarwar/freedium_mobile/compare/v0.9.0...v0.10.0
 [0.11.0]: https://github.com/AmanSikarwar/freedium_mobile/compare/v0.10.0...v0.11.0
 [0.12.0]: https://github.com/AmanSikarwar/freedium_mobile/compare/v0.11.0...v0.12.0
-[0.13.0]: https://github.com/AmanSikarwar/freedium_mobile/compare/v0.12.0...v0.13.0
+[Unreleased]: https://github.com/AmanSikarwar/freedium_mobile/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/AmanSikarwar/freedium_mobile/compare/v0.12.0...v1.0.0

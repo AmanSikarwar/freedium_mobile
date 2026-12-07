@@ -71,8 +71,8 @@ under `/tmp/freedium-*`; they are not release-validation passes.
 
 - Push the branch and observe GitHub CI before merging or shipping. Snapshot
   configuration passing actionlint does not prove the hosted emulator boots.
-- The latest published release checked on 2026-11-02 is v0.12.0. The previous
-  0.13.0 changelog entries now belong to Unreleased until an actual release.
+- The latest published release checked on 2026-11-02 is v0.12.0. The changes
+  since then ship as v1.0.0.
 - Keep `android.newDsl=false`: Flutter's current Gradle plugin still requires
   the old DSL. Recheck Flutter support before moving to AGP 10.
 - A remotely maintained mirror manifest needs an identified trusted endpoint
