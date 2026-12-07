@@ -88,8 +88,8 @@ void main() {
         client: MockClient(
           (_) async => http.Response(
             jsonEncode({
-              'tag_name': 'v0.14.0',
-              'html_url': 'https://github.com/AmanSikarwar/freedium_mobile/releases/tag/v0.14.0',
+              'tag_name': 'v999.0.0',
+              'html_url': 'https://github.com/AmanSikarwar/freedium_mobile/releases/tag/v999.0.0',
               'body': 'Release notes',
             }),
             200,
@@ -160,12 +160,12 @@ void main() {
       final prefs = await testPrefs();
       final launchedUrls = <String?>[];
       const releaseUrl =
-          'https://github.com/AmanSikarwar/freedium_mobile/releases/tag/v0.14.0';
+          'https://github.com/AmanSikarwar/freedium_mobile/releases/tag/v999.0.0';
       final updateService = UpdateService(
         client: MockClient(
           (_) async => http.Response(
             jsonEncode({
-              'tag_name': 'v0.14.0',
+              'tag_name': 'v999.0.0',
               'html_url': releaseUrl,
               'body': 'Release notes',
             }),
