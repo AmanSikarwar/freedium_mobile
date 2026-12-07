@@ -27,7 +27,7 @@
 
 Freedium Mobile is an Android reader for paywalled articles from Medium, The New York Times, The Washington Post, Bloomberg, Reuters, The Economist, and Financial Times. It sends supported article links through [Freedium Mirror](https://freedium-mirror.cfd) and presents the result in a native reading experience.
 
-Built with **Flutter** and featuring **Material You** design, Freedium Mobile offers a native reading experience with dynamic theming and dark mode support.
+Built with **Flutter** and **Material 3 Expressive**, Freedium Mobile offers a native reading experience with Material You dynamic color and dark mode support.
 
 ## Supported Sources
 
@@ -69,7 +69,7 @@ Built with **Flutter** and featuring **Material You** design, Freedium Mobile of
 ### Quick Install
 
 1. Go to the [**Releases page**](https://github.com/AmanSikarwar/freedium_mobile/releases/latest)
-2. Download the latest APK file
+2. Download the APK for your device: `app-arm64-v8a-release.apk` for most phones, `app-armeabi-v7a-release.apk` for older 32-bit phones, or `app-x86_64-release.apk` for emulators
 3. Install on your Android device
 4. Launch the app and start reading!
 
@@ -242,12 +242,12 @@ lib/
 
 ### Architecture
 
-The app follows a **feature-based architecture** with **Riverpod 3.0** for state management:
+The app follows a **feature-based architecture** with **Riverpod 3** for state management:
 
 - **Features** - Organized by functionality (`bookmarks`, `history`, `home`, `onboarding`, `settings`, `shell`, `webview`)
 - **Application** - Riverpod Notifiers and business logic
 - **Presentation** - UI screens and widgets
-- **Domain** - State classes with `copyWith()`
+- **Domain** - Freezed state classes with `copyWith()`
 - **Core** - Shared services, constants, and theming
 
 #### Key Patterns
